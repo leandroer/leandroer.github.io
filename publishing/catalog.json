@@ -175,5 +175,37 @@
     "technologies": ["Vector stores", "Agent memory", "RAG", "Recovery automation"],
     "phases": ["Evidence", "Eradication", "Recovery", "Validation"],
     "artifactTypes": ["Field note", "Architecture", "Recovery manifest", "Test matrix", "Worksheet"]
+  },
+  {
+    "date": "11 DEC 2026",
+    "kind": "AI SECURITY",
+    "title": "Evidence requirements for agent approval and policy decisions",
+    "desc": "Verify that human approval and policy covered the exact action dispatched, and reconcile the result using target-system evidence.",
+    "time": "8 MIN",
+    "href": "/articles/agent-approval-and-policy-evidence/",
+    "publishDate": "2026-12-11",
+    "publishAt": "2026-12-11T09:00:00-05:00",
+    "scheduledDate": "2026-12-11",
+    "verifiedDate": "07 DEC 2026",
+    "note": "014",
+    "scenarios": [
+      "Unauthorized action",
+      "AI agent incident"
+    ],
+    "technologies": [
+      "AI agents",
+      "Policy engines",
+      "Tools"
+    ],
+    "phases": [
+      "Containment",
+      "Evidence",
+      "Recovery"
+    ],
+    "artifactTypes": [
+      "Field note",
+      "Architecture",
+      "Checklist"
+    ]
   }
 ]
