@@ -76,6 +76,24 @@
         "turnId": "user-approval-2026-11-10-field-note-013"
       },
       "sourceSHA256": "b60a99d03171004a9520500e915ec27ec5a32d94c0b02d1ce28f29fa2729fdd9"
+    },
+    {
+      "slug": "agent-approval-and-policy-evidence",
+      "title": "Evidence requirements for agent approval and policy decisions",
+      "date": "2026-12-11",
+      "publishAt": "2026-12-11T09:00:00-05:00",
+      "note": "014",
+      "description": "Verify that human approval and policy covered the exact action dispatched, and reconcile the result using target-system evidence.",
+      "approvedAt": "2026-12-07",
+      "turn": "01a25180-021a-7ff0-9635-fff2fe48d010",
+      "path": "/articles/agent-approval-and-policy-evidence/",
+      "source": "app/articles/agent-approval-and-policy-evidence/page.tsx",
+      "approval": {
+        "approvedAt": "2026-12-07",
+        "threadId": "019f7057-cbe2-75b3-a676-583ff84ea557",
+        "turnId": "01a25180-021a-7ff0-9635-fff2fe48d010"
+      },
+      "sourceSHA256": "62d6732a6a504b1e06a5fdf6d1982f8de48c260bc87dbbf2df42e2371b9ff10c"
     }
   ]
 }

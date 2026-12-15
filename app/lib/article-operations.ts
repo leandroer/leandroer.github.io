@@ -110,4 +110,26 @@ export const articleOperations: Record<string, ArticleOperations> = {
     exit: "The candidate passes every required test family, no known poisoned derivative is reachable, monitoring covers the recovered path, rollback is tested, and security and service owners approve the evidence package.",
     sections: [{id:"incident",title:"Recovery incident"},{id:"snapshot-roles",title:"Snapshot roles"},{id:"architecture",title:"Recovery architecture"},{id:"trusted-boundary",title:"Trusted boundary"},{id:"derivative-graph",title:"Derivative graph"},{id:"vector-rebuild",title:"Vector rebuild"},{id:"memory-rebuild",title:"Memory rebuild"},{id:"test-families",title:"Six test families"},{id:"release-gates",title:"Release gates"},{id:"canary-release",title:"Canary release"},{id:"rollback-triggers",title:"Rollback triggers"},{id:"authorization-packet",title:"Authorization packet"},{id:"responder-worksheet",title:"Responder worksheet"}],
   },
+  "agent-approval-and-policy-evidence": {
+    verified: "7 December 2026",
+    trigger: "A consequential action has no matching approval, differs from the approved scope, or was sent after approval expired or was revoked.",
+    actions: [
+      "Pause affected write dispatch and retries.",
+      "Preserve the approval, policy, queue, and target records.",
+      "Identify the actual target and execution identity.",
+      "Revoke pending grants and reconcile in-flight work.",
+      "Scope other actions that used the same worker, connector, or policy revision.",
+    ],
+    evidence: "The approval view or the data used to render it; the typed proposal and digest; approver identity and role; policy inputs, result, and effective revision; queue attempts; revocation events; target audit receipts.",
+    authority: "Pausing shared automation, disabling execution identities, undoing target changes, or resuming production writes. Record the decision owner, scope, and time.",
+    exit: "Questionable actions are reconciled or explicitly marked unknown with an owner; stale grants cannot dispatch; independent target evidence confirms the recovery tests.",
+    sections: [
+      {"id": "keep-four-records-not-one-approval-flag", "title": "Keep four records, not one approval flag"},
+      {"id": "bind-the-approval-to-the-action-the-human-saw", "title": "Bind the approval to the action the human saw"},
+      {"id": "enforce-expiry-revocation-and-retries-where-the-action-leaves", "title": "Enforce expiry, revocation, and retries where the action leaves"},
+      {"id": "work-the-case-backward-from-the-target", "title": "Work the case backward from the target"},
+      {"id": "revocation-and-recovery-checks", "title": "Revocation and recovery checks"},
+      {"id": "prove-the-boundary-before-reopening-writes", "title": "Prove the boundary before reopening writes"},
+    ],
+  },
 };
