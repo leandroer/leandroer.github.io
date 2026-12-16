@@ -1,6 +1,5 @@
 [
   {
-    "date": "27 SEP 2026",
     "kind": "IDENTITY SECURITY",
     "title": "Incident response for compromised machine identities",
     "desc": "A technical response guide for containing service accounts, workload identities, API keys, OAuth applications, certificates, delegated tokens, and their persistence paths.",
@@ -16,7 +15,6 @@
     "artifactTypes": ["Field note", "Architecture", "Checklist"]
   },
   {
-    "date": "28 AUG 2026",
     "kind": "AI SECURITY",
     "title": "The first 60 minutes of an AI security incident",
     "desc": "A commander-and-operator timeline for stopping autonomous activity, revoking unsafe authority, preserving evidence, and bounding downstream impact.",
@@ -32,7 +30,6 @@
     "artifactTypes": ["Field note", "Timeline", "Checklist"]
   },
   {
-    "date": "14 AUG 2026",
     "kind": "AI SECURITY",
     "title": "Label before retrieval: securing data before AI touches it",
     "desc": "A control architecture for preserving ownership, classification, authorization, retention, and tenant boundaries through RAG and agent memory.",
@@ -48,7 +45,6 @@
     "artifactTypes": ["Field note", "Architecture", "Checklist"]
   },
   {
-    "date": "31 JUL 2026",
     "kind": "AI SECURITY",
     "title": "Guardrails that can say no: OPA policy enforcement for AI agents",
     "desc": "A practical architecture for independent policy decisions at agent tool boundaries, with approval binding, failure behavior, and audit requirements.",
@@ -64,7 +60,6 @@
     "artifactTypes": ["Field note", "Policy example", "Architecture", "Checklist"]
   },
   {
-    "date": "17 JUL 2026",
     "kind": "AI SECURITY",
     "title": "Incident response for autonomous AI agents",
     "desc": "A practical framework for scoping identity, memory, tools, and delegated actions when an AI workflow goes wrong.",
@@ -80,7 +75,6 @@
     "artifactTypes": ["Field note", "Checklist"]
   },
   {
-    "date": "03 JUL 2026",
     "kind": "DETECTION",
     "title": "What to log before your first AI incident",
     "desc": "The minimum viable telemetry model for prompts, retrieval, policy decisions, tool execution, and human approvals.",
@@ -96,7 +90,6 @@
     "artifactTypes": ["Field note", "Logging schema", "Checklist"]
   },
   {
-    "date": "19 JUN 2026",
     "kind": "PLAYBOOK",
     "title": "Ransomware containment under pressure",
     "desc": "A technical decision framework for isolation, control-plane protection, evidence preservation, and staged recovery.",
@@ -112,7 +105,6 @@
     "artifactTypes": ["Playbook", "Architecture", "Decision matrix", "Checklist"]
   },
   {
-    "date": "20 OCT 2026",
     "publishDate": "2026-10-20",
     "kind": "AI SECURITY",
     "title": "When your AI evidence cannot be trusted",
@@ -128,7 +120,6 @@
     "artifactTypes": ["Field note", "Architecture", "Forensic record", "Checklist"]
   },
   {
-    "date": "20 OCT 2026",
     "publishDate": "2026-10-20",
     "kind": "AI SECURITY",
     "title": "When retrieval becomes the attack path",
@@ -144,7 +135,6 @@
     "artifactTypes": ["Field note", "Architecture", "Lineage record", "Checklist"]
   },
   {
-    "date": "30 OCT 2026",
     "publishDate": "2026-10-30",
     "kind": "AI SECURITY",
     "title": "Detecting unauthorized agent delegation and task propagation",
@@ -160,7 +150,6 @@
     "artifactTypes": ["Field note", "Architecture", "Detection query", "Worksheet", "Checklist"]
   },
   {
-    "date": "13 NOV 2026",
     "publishDate": "2026-11-13",
     "publishAt": "2026-11-13T09:00:00-05:00",
     "kind": "AI SECURITY",
@@ -175,5 +164,36 @@
     "technologies": ["Vector stores", "Agent memory", "RAG", "Recovery automation"],
     "phases": ["Evidence", "Eradication", "Recovery", "Validation"],
     "artifactTypes": ["Field note", "Architecture", "Recovery manifest", "Test matrix", "Worksheet"]
+  },
+  {
+    "kind": "AI SECURITY",
+    "title": "Evidence requirements for agent approval and policy decisions",
+    "desc": "Verify that human approval and policy covered the exact action dispatched, and reconcile the result using target-system evidence.",
+    "time": "8 MIN",
+    "href": "/articles/agent-approval-and-policy-evidence/",
+    "publishDate": "2026-12-15",
+    "publishAt": "2026-12-11T09:00:00-05:00",
+    "scheduledDate": "2026-12-11",
+    "verifiedDate": "07 DEC 2026",
+    "note": "014",
+    "scenarios": [
+      "Unauthorized action",
+      "AI agent incident"
+    ],
+    "technologies": [
+      "AI agents",
+      "Policy engines",
+      "Tools"
+    ],
+    "phases": [
+      "Containment",
+      "Evidence",
+      "Recovery"
+    ],
+    "artifactTypes": [
+      "Field note",
+      "Architecture",
+      "Checklist"
+    ]
   }
 ]

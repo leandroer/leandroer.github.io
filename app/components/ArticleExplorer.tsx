@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { ArticleRecord } from "../lib/articles";
+import { formatArticleDate } from "../lib/article-date";
 
 const unique = (articles: ArticleRecord[], key: keyof Pick<ArticleRecord, "scenarios" | "technologies" | "phases" | "artifactTypes">) =>
   [...new Set(articles.flatMap((article) => article[key]))].sort();
@@ -43,7 +44,7 @@ export default function ArticleExplorer({ articles }: { articles: ArticleRecord[
       <div className="filter-status" aria-live="polite"><span>{results.length} field note{results.length === 1 ? "" : "s"}</span><button type="button" onClick={reset}>Reset filters</button></div>
     </section>
     <section className="article-index" aria-label="Filtered field notes">
-      {results.length ? results.map((article) => <Link className="article-row" href={article.href} key={article.title}><span className="meta">PUBLISHED {article.date}<br/>{article.scheduledDate !== article.publishDate && <>SCHEDULED {article.scheduledDate}<br/></>}{article.kind}<br/><strong>VERIFIED {article.verifiedDate}</strong></span><div><h2>{article.title}</h2><p>{article.desc}</p><div className="article-tags">{article.scenarios.slice(0, 2).map((tag) => <span key={tag}>{tag}</span>)}{article.phases.slice(0, 2).map((tag) => <span key={tag}>{tag}</span>)}</div></div><span className="meta">{article.time} READ</span><span>↗</span></Link>) : <div className="no-articles"><h2>No field notes match those filters.</h2><p>Reset the filters or broaden the search terms.</p><button type="button" onClick={reset}>Show all field notes</button></div>}
+      {results.length ? results.map((article) => <Link className="article-row" href={article.href} key={article.title}><span className="meta">PUBLISHED <time dateTime={article.publishDate}>{formatArticleDate(article.publishDate)}</time><br/>{article.kind}</span><div><h2>{article.title}</h2><p>{article.desc}</p><div className="article-tags">{article.scenarios.slice(0, 2).map((tag) => <span key={tag}>{tag}</span>)}{article.phases.slice(0, 2).map((tag) => <span key={tag}>{tag}</span>)}</div></div><span className="meta">{article.time} READ</span><span>↗</span></Link>) : <div className="no-articles"><h2>No field notes match those filters.</h2><p>Reset the filters or broaden the search terms.</p><button type="button" onClick={reset}>Show all field notes</button></div>}
     </section>
   </>;
 }

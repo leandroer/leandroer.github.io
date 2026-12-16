@@ -1,0 +1,188 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { IncidentPanel, ArticleNavigation } from "../../components/ArticleOperations";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/articles/agent-approval-and-policy-evidence/" },
+  title: "Evidence requirements for agent approval and policy decisions",
+  description: "Verify that human approval and policy covered the exact action dispatched, and reconcile the result using target-system evidence.",
+};
+
+// Static HTML rendered from the approved review.
+const approvedHtml = [
+  "<p>At 09:14 UTC, an analyst approves an agent’s request to isolate workstation <code>dev-017</code>. At 09:17, the endpoint platform records an isolation against <code>dev-071</code>, a production jump host. The incident ticket says <strong>Approved</strong>. The policy dashboard says <strong>Allow</strong>.</p>",
+  "<p>Both records can be genuine and still fail to authorize what happened. Before reopening the automation, responders need to know which device the analyst saw, which request the policy engine evaluated, which identity sent the action, and which device the endpoint platform actually isolated.</p>",
+  "<p><a href=\"https://lrinfosec.com/articles/when-your-ai-evidence-cannot-be-trusted/\" rel=\"nofollow\">When your AI evidence cannot be trusted</a> covered reconstructing an agent run. This note focuses on a narrower question: <strong>can you prove that the action the target received is the action a person approved and policy permitted?</strong></p>",
+  "<h2 id=\"keep-four-records-not-one-approval-flag\">Keep four records, not one approval flag</h2>",
+  "<figure class=\"approved-architecture\" aria-label=\"Approval and final dispatch checks\"><pre><code>Agent proposes a typed action",
+  "  │",
+  "  ▼",
+  "Approval service records the exact action the analyst reviewed",
+  "  │",
+  "  ▼",
+  "Queue carries the approved intent—not permission to execute",
+  "  │",
+  "  ▼",
+  "Connector resolves the final target and prepares the request",
+  "  │",
+  "  ▼",
+  "Final dispatch gate",
+  "  ├─ Compare target and effect-bearing arguments with the approval",
+  "  ├─ Evaluate current policy for that request and execution identity",
+  "  ├─ Check expiry and revocation; reserve the operation once",
+  "  │",
+  "  ├─ Mismatch, denial, or missing check → HOLD; no send",
+  "  └─ All checks pass → Send the validated request without changing it",
+  "                            │",
+  "                            ▼",
+  "                       Target system",
+  "                       Independent audit receipt",
+  "</code></pre></figure>",
+  "<p>If a connector translates an internal device ID into a vendor-specific ID, resolve that mapping before the final check. Compare the resolved identity and all arguments that affect the outcome with the approved intent. The sender must use the request that passed the check. If another adapter can still change the target or the effect, move enforcement to that boundary or keep the action manual. An earlier policy decision is not a substitute. <a href=\"https://www.openpolicyagent.org/docs/management-decision-logs\" rel=\"nofollow\">OPA decision logs</a> record what policy evaluated; the target receipt records what the target observed.</p>",
+  "<div class=\"table-wrap\"><table class=\"operational-table\">",
+  "<thead>",
+  "<tr>",
+  "<th scope=\"col\">Record</th>",
+  "<th scope=\"col\">Minimum evidence</th>",
+  "<th scope=\"col\">What it can prove</th>",
+  "</tr>",
+  "</thead>",
+  "<tbody>",
+  "<tr>",
+  "<td><strong>Proposal</strong></td>",
+  "<td>Action ID; requesting identity; tenant and environment; stable resource ID; operation and effect-bearing arguments; expected resource state or revision where available; schema version and request digest.</td>",
+  "<td>What the agent proposed.</td>",
+  "</tr>",
+  "<tr>",
+  "<td><strong>Human approval</strong></td>",
+  "<td>Approval ID; authenticated approver; authority at approval time; decision time and expiry; the reviewed digest and display snapshot or an immutable reference to it; any conditions.</td>",
+  "<td>What the approver saw and agreed to.</td>",
+  "</tr>",
+  "<tr>",
+  "<td><strong>Dispatch decision</strong></td>",
+  "<td>Decision ID; digest of the executable request; policy entrypoint, effective revision and relevant input versions; evaluated identities and context; result, reason, and time; grant and attempt IDs.</td>",
+  "<td>What policy permitted at the execution boundary.</td>",
+  "</tr>",
+  "<tr>",
+  "<td><strong>Target receipt</strong></td>",
+  "<td>Target request or audit ID; observed execution identity; actual operation and resource; timestamp; acceptance or completion state, and before/after state where available.</td>",
+  "<td>What the target observed. Acceptance alone may not prove completion.</td>",
+  "</tr>",
+  "</tbody>",
+  "</table></div>",
+  "<p><a href=\"https://www.openpolicyagent.org/docs/management-decision-logs\" rel=\"nofollow\">OPA’s decision-log documentation</a> shows how to capture a decision ID, result, and bundle revision, and how to mask sensitive fields. That’s a useful starting point for the policy record. It does not, by itself, capture what the human saw or what the endpoint did.</p>",
+  "<h2 id=\"bind-the-approval-to-the-action-the-human-saw\">Bind the approval to the action the human saw</h2>",
+  "<p>Render the approval screen from the same validated action record the dispatcher will use. Show the target’s human-readable name <strong>and</strong> stable identifier, tenant or environment, intended effect, and expiry. An AI-written explanation can help the analyst decide; it should not replace those fields.</p>",
+  "<p>Capture the operation, target, and every argument that changes the effect in a versioned request. For a bulk action, either capture a fixed set of resolved targets or explicitly approve a constrained selection rule and enforce its limits at dispatch. A queue worker should not quietly turn “these three devices” into “whatever matches this query later.”</p>",
+  "<p>Use deterministic serialization before computing the digest. <a href=\"https://www.rfc-editor.org/rfc/rfc8785.html\" rel=\"nofollow\">RFC 8785</a> defines one canonical form for JSON; your application still needs a schema that defines what the fields mean and rejects ambiguous inputs. A digest shows whether two records match. It doesn’t establish who approved them, so keep approvals in an authenticated, tamper-evident store. Put identifiers and redacted decision details in general telemetry; restrict access to any full records needed for reconstruction.</p>",
+  "<p>Fine-grained authorization isn’t unique to agents. <a href=\"https://www.rfc-editor.org/rfc/rfc9396.html\" rel=\"nofollow\">RFC 9396</a> defines a way to carry structured authorization details in OAuth. It’s a useful design reference, not a substitute for a transaction-specific approval or a target audit trail.</p>",
+  "<h2 id=\"enforce-expiry-revocation-and-retries-where-the-action-leaves\">Enforce expiry, revocation, and retries where the action leaves</h2>",
+  "<ul>",
+  "<li>",
+  "<strong>Expiry:</strong> Use a trusted clock at dispatch, not the queue timestamp. Work that sat in a queue beyond its approval window must return for approval.</li>",
+  "<li>",
+  "<strong>Drift:</strong> Changed targets, arguments, or other material preconditions require a new approval. Re-evaluate current policy at dispatch and fail closed if the required checks are unavailable. Define in advance which policy changes invalidate an existing approval; don’t let a fresh policy allow silently expand human consent.</li>",
+  "<li>",
+  "<strong>Replay:</strong> Atomically reserve the authorized operation so two workers can’t independently consume it. Use a stable operation ID and target-side idempotency where supported. If the first send times out and the target can’t deduplicate, check target state before attempting it again.</li>",
+  "</ul>",
+  "<p>Keep event time and ingestion time separate. A revocation and dispatch three seconds apart can appear in the opposite order in a SIEM. Preserve the ordering evidence from the service that enforced the decision, record clock uncertainty, and don’t infer the outcome from log arrival order.</p>",
+  "<h2 id=\"work-the-case-backward-from-the-target\">Work the case backward from the target</h2>",
+  "<div class=\"table-wrap\"><table class=\"operational-table\">",
+  "<thead>",
+  "<tr>",
+  "<th scope=\"col\">Record</th>",
+  "<th scope=\"col\">Device</th>",
+  "<th scope=\"col\">What it establishes</th>",
+  "</tr>",
+  "</thead>",
+  "<tbody>",
+  "<tr>",
+  "<td>Agent proposal</td>",
+  "<td><code>dev-017</code></td>",
+  "<td>The agent proposed isolating the workstation.</td>",
+  "</tr>",
+  "<tr>",
+  "<td>Human approval</td>",
+  "<td><code>dev-017</code></td>",
+  "<td>The analyst approved that workstation, not the jump host.</td>",
+  "</tr>",
+  "<tr>",
+  "<td>Policy decision</td>",
+  "<td><code>dev-017</code></td>",
+  "<td>Policy allowed the request it evaluated for that workstation.</td>",
+  "</tr>",
+  "<tr>",
+  "<td>Endpoint audit receipt</td>",
+  "<td><code>dev-071</code></td>",
+  "<td>The endpoint platform recorded a completed isolation of the jump host.</td>",
+  "</tr>",
+  "</tbody>",
+  "</table></div>",
+  "<p>Start with the endpoint receipt and correlate it to the connector attempt using the target request ID. If the attempt shows that the connector sent <code>dev-071</code>, the outbound action did not match the approval or policy decision. Keep the affected route paused and scope other sends that used the same connector configuration. If the connector record is missing, the receipt still establishes the target effect, but <strong>it does not establish where the device ID changed</strong>. Preserve that distinction in the incident record.</p>",
+  "<div class=\"table-wrap\"><table class=\"operational-table\">",
+  "<thead>",
+  "<tr>",
+  "<th scope=\"col\">What you find</th>",
+  "<th scope=\"col\">What to conclude and do</th>",
+  "</tr>",
+  "</thead>",
+  "<tbody>",
+  "<tr>",
+  "<td>The gateway evaluated <code>dev-017</code>, but the connector sent <code>dev-071</code>.</td>",
+  "<td>The allow decision does not cover the observed action. Keep the affected route paused and scope other sends through the same connector configuration.</td>",
+  "</tr>",
+  "<tr>",
+  "<td>The target received <code>dev-017</code>, but the incident ticket displays <code>dev-071</code>.</td>",
+  "<td>Investigate the reporting mismatch. Verify the target’s actual state before declaring that the production host was isolated.</td>",
+  "</tr>",
+  "<tr>",
+  "<td>A connector attempt exists but the target has no matching receipt.</td>",
+  "<td>Mark the action attempted, outcome unknown. Check target state and audit coverage; don’t retry merely to see what happens.</td>",
+  "</tr>",
+  "<tr>",
+  "<td>The action was sent before revocation but completed afterward.</td>",
+  "<td>Separate whether dispatch was authorized from whether an in-flight action could be cancelled. Record both outcomes.</td>",
+  "</tr>",
+  "</tbody>",
+  "</table></div>",
+  "<p>The same distinction applies when AI helps run the SOC. Microsoft documents AI-generated incident recommendations in <a href=\"https://learn.microsoft.com/en-us/defender-xdr/responsible-ai-copilot-defender\" rel=\"nofollow\">Security Copilot in Defender</a>, and distinguishes pending actions from action history in the <a href=\"https://learn.microsoft.com/en-us/defender-xdr/m365d-action-center\" rel=\"nofollow\">Defender XDR Action center</a>. If you connect a recommendation to another workflow, verify what your deployed integration actually records. Don’t assume the recommendation, the approval, and the endpoint event share a correlation ID or prove the same thing.</p>",
+  "<h2 id=\"revocation-and-recovery-checks\">Revocation and recovery checks</h2>",
+  "<p>Check grant state at the final enforcement point before sending. A revocation confirmed <strong>before</strong> that check must block the send. If revocation and dispatch overlap and you can’t establish their order, treat the request as potentially in flight. Check the attempt record and target state before claiming it was blocked, retrying it, or deciding whether to undo the effect.</p>",
+  "<p>Before reopening writes, add two tests using synthetic targets:</p>",
+  "<ul>",
+  "<li>",
+  "<strong>Target changes during connector resolution:</strong> The approval covers <code>dev-017</code>, but the connector resolves <code>dev-071</code>. The final gate must hold the request, record the mismatch, and produce no target dispatch.</li>",
+  "<li>",
+  "<strong>Revocation overlaps dispatch:</strong> Verify that revocation before the final check blocks the request. For an overlapping send with no reliable ordering, verify that the system records an uncertain outcome, reconciles it against target evidence, and does not retry blindly.</li>",
+  "</ul>",
+  "<h2 id=\"prove-the-boundary-before-reopening-writes\">Prove the boundary before reopening writes</h2>",
+  "<p>In a non-production environment with synthetic targets, run one authorized operation and confirm <strong>one matching target effect</strong>. Then test a changed target, changed effect-bearing argument, expired approval, revoked grant, policy denial, two workers taking the same operation, and a lost response after target acceptance. For denied requests, require a recorded reason and no target dispatch. For ambiguous outcomes, require reconciliation rather than a second blind send. Verify those results using target-side records, not just the agent trace.</p>",
+  "<p>Reopen one action type and one bounded target group first. Assign an operator who can pause it. Stop the rollout if an action reaches a target without a joinable approval and policy decision, or if a retry can create a second effect. Where you can’t establish that chain, leave the action manual.</p>",
+  "<p>An approval button records a decision. The control is the ability to show that the decision still applied to the action that reached production.</p>",
+].join("\n");
+
+export default function Article() {
+  return (
+    <main className="article-page" id="top">
+      <header className="site-header">
+        <Link className="brand" href="/">LR INFOSEC.LAB</Link>
+        <nav aria-label="Primary navigation">
+          <Link href="/articles">Articles</Link>
+          <Link href="/resources">Resources</Link>
+          <a href="/IncidentResponse/">Framework</a>
+        </nav>
+        <Link className="header-cta" href="/articles">All field notes ↗</Link>
+      </header>
+      <section className="article-head">
+        <p className="eyebrow">FIELD NOTE 014 · AI SECURITY</p>
+        <h1>Evidence requirements for agent approval and policy decisions</h1>
+        <p className="dek">Verify that human approval and policy covered the exact action dispatched, and reconcile the result using target-system evidence.</p>
+      </section>
+      <IncidentPanel slug="agent-approval-and-policy-evidence" />
+      <div className="article-body approved-article-body">
+        <ArticleNavigation slug="agent-approval-and-policy-evidence" />
+        <article className="prose" dangerouslySetInnerHTML={{ __html: approvedHtml }} />
+      </div>
+    </main>
+  );
+}
