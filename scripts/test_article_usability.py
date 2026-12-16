@@ -50,7 +50,8 @@ class ArticleUsabilityTests(unittest.TestCase):
                     self.assertEqual(article["publishAt"], next(item["publishAt"] for item in manifest["articles"] if item["path"] == article["href"]))
         explorer = (ROOT / "app/components/ArticleExplorer.tsx").read_text()
         self.assertIn("formatArticleDate(article.publishDate)", explorer)
-        self.assertIn("formatArticleDate(article.scheduledDate)", explorer)
+        self.assertNotIn("article.scheduledDate", explorer)
+        self.assertNotIn("article.verifiedDate", explorer)
 
     def test_explorer_exposes_requested_controls(self):
         source = (ROOT / "app/components/ArticleExplorer.tsx").read_text()
