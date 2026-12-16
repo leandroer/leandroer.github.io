@@ -1,5 +1,6 @@
 export const metadata = { alternates: { canonical: "/" } };
 import { publishedArticles } from "./lib/articles";
+import { formatArticleDate } from "./lib/article-date";
 import Link from "next/link";
 
 const playbooks = [
@@ -21,7 +22,6 @@ const resources = [
 export default function Home() {
   const latest = publishedArticles()[0];
   const latestFocus = latest.scenarios[0];
-  const latestUpdated = latest.date;
   const latestVisualLabel = `${latestFocus.toLocaleUpperCase()} / ${latest.note}`;
   return (
     <main>
@@ -42,7 +42,7 @@ export default function Home() {
           <div className="trust-line"><span>Independent</span><span>Evidence-led</span><span>Built for defenders</span></div>
         </div>
         <div className="signal-panel architect-board" aria-label="Current research notebook">
-          <div className="panel-head"><span>WORKING NOTES / {latest.publishDate.slice(0, 7)}</span><span className="status">LAST UPDATED {latestUpdated}</span></div>
+          <div className="panel-head"><span>WORKING NOTES / {latest.publishDate.slice(0, 7)}</span><span className="status">LATEST NOTE <time dateTime={latest.publishDate}>{formatArticleDate(latest.publishDate)}</time></span></div>
           <div className="board-title"><span>CURRENT FOCUS</span><h2>{latestFocus}</h2><p>{latest.desc}</p></div>
           <div className="board-rule" />
           <div className="board-grid">{latest.phases.slice(0, 4).map((phase, index) => <div key={phase}><small>{String(index + 1).padStart(2, "0")}</small><b>{phase}</b><span>{latest.technologies[index] ?? latest.kind}</span></div>)}</div>

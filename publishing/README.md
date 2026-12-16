@@ -6,7 +6,12 @@ source. Preserve old entries when adding new ones. Drafts and full approval
 responses are retained in the private `leandroer/lrinfosec-operations` repository.
 
 `catalog.json` drives both the article index and homepage latest feature. Dates
-use America/New_York. Future releases use an offset-qualified `publishAt`, while
+use America/New_York. Keep `scheduledDate` and the authorized `publishAt` intact
+when a release is delayed. After verifying the live release, reconcile the
+catalog's `publishDate` to the actual publication date without changing the
+technical verification date or the approved source. The index and homepage
+derive their display labels from that metadata. Future releases use an
+offset-qualified `publishAt`, while
 older records retain date-only compatibility. A release becomes eligible only
 at or after its authorized timestamp, and overdue releases remain eligible so
 an outage does not lose them. Only explicitly approved content may be staged

@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 import re
 import unittest
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,8 +34,23 @@ class ArticleUsabilityTests(unittest.TestCase):
         source = (ROOT / "app/page.tsx").read_text()
         self.assertIn("publishedArticles()[0]", source)
         self.assertIn("latest.verifiedDate", source)
-        self.assertIn("latest.date", source)
+        self.assertIn("formatArticleDate(latest.publishDate)", source)
         self.assertIn("latest.scenarios[0]", source)
+
+    def test_release_target_and_reported_publication_dates_stay_distinct(self):
+        manifest = json.loads((ROOT / "publishing/approved.json").read_text())
+        for article in self.catalog:
+            with self.subTest(href=article["href"]):
+                self.assertNotIn("date", article, "Derive the label from publishDate")
+                self.assertGreaterEqual(date.fromisoformat(article["publishDate"]), date.fromisoformat(article["scheduledDate"]))
+                if article.get("publishAt"):
+                    target = datetime.fromisoformat(article["publishAt"])
+                    self.assertIsNotNone(target.tzinfo)
+                    self.assertEqual(target.astimezone(ZoneInfo("America/New_York")).date().isoformat(), article["scheduledDate"])
+                    self.assertEqual(article["publishAt"], next(item["publishAt"] for item in manifest["articles"] if item["path"] == article["href"]))
+        explorer = (ROOT / "app/components/ArticleExplorer.tsx").read_text()
+        self.assertIn("formatArticleDate(article.publishDate)", explorer)
+        self.assertIn("formatArticleDate(article.scheduledDate)", explorer)
 
     def test_explorer_exposes_requested_controls(self):
         source = (ROOT / "app/components/ArticleExplorer.tsx").read_text()
