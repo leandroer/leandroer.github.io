@@ -1,7 +1,6 @@
 import catalog from "../../publishing/catalog.json";
 
 export type ArticleRecord = {
-  date: string;
   kind: string;
   title: string;
   desc: string;
