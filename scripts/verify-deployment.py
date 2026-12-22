@@ -25,8 +25,8 @@ def verify(commit, expected=None):
         raise RuntimeError('Live release marker does not match the deployed commit')
     if expected is None:
         manifest = json.loads((Path(__file__).resolve().parents[1] / 'publishing/approved.json').read_text())
-        today = datetime.now(ZoneInfo('America/New_York')).date().isoformat()
-        expected = [{'path':a['path'], 'title':a['title'], 'sourceSHA256':a['sourceSHA256']} for a in manifest['articles'] if a['date'] <= today]
+        now = datetime.now(ZoneInfo('America/New_York'))
+        expected = [{'path':a['path'], 'title':a['title'], 'sourceSHA256':a['sourceSHA256']} for a in manifest['articles'] if (datetime.fromisoformat(a['publishAt']) <= now if a.get('publishAt') else a['date'] <= now.date().isoformat())]
     if sorted(release.get('articles', []), key=lambda a:a['path']) != sorted(expected, key=lambda a:a['path']):
         raise RuntimeError('Live release does not contain the exact due approved article set')
     home, index = fetch('/', commit), fetch('/articles/', commit)
@@ -35,6 +35,10 @@ def verify(commit, expected=None):
         text = html.unescape(re.sub('<[^>]+>', ' ', page))
         if article['title'] not in text or 'approved-architecture' not in page:
             raise RuntimeError(f"{article['path']}: article title or architecture diagram absent")
+        if article['path'] == '/articles/compromised-agent-tools-and-connectors/':
+            for caption in ('Figure 1 — Agent-to-target trust boundaries', 'Figure 2 — Connector recovery and controlled restoration'):
+                if caption not in text:
+                    raise RuntimeError(f"{article['path']}: missing architecture figure: {caption}")
         if article['path'] not in index:
             raise RuntimeError(f"{article['path']}: article index link absent")
     if release['articles'] and release['articles'][-1]['path'] not in home:

@@ -195,5 +195,40 @@
       "Architecture",
       "Checklist"
     ]
+  },
+  {
+    "kind": "AI SECURITY",
+    "title": "When the tool becomes the attacker: responding to compromised MCP servers and agent connectors",
+    "desc": "Investigating compromised AI integrations, establishing their effective blast radius, containing unauthorized activity, and restoring trusted tool execution.",
+    "time": "18 MIN",
+    "href": "/articles/compromised-agent-tools-and-connectors/",
+    "publishDate": "2026-12-25",
+    "publishAt": "2026-12-25T09:00:00-05:00",
+    "scheduledDate": "2026-12-25",
+    "verifiedDate": "22 DEC 2026",
+    "note": "015",
+    "scenarios": [
+      "Connector compromise",
+      "Tool poisoning",
+      "Credential exposure"
+    ],
+    "technologies": [
+      "MCP",
+      "AI agents",
+      "SIEM",
+      "Identity"
+    ],
+    "phases": [
+      "Detection",
+      "Containment",
+      "Evidence",
+      "Recovery"
+    ],
+    "artifactTypes": [
+      "Field note",
+      "Architecture",
+      "Detection query",
+      "Worksheet"
+    ]
   }
 ]

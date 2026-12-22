@@ -94,6 +94,24 @@
         "turnId": "01a25180-021a-7ff0-9635-fff2fe48d010"
       },
       "sourceSHA256": "62d6732a6a504b1e06a5fdf6d1982f8de48c260bc87dbbf2df42e2371b9ff10c"
+    },
+    {
+      "slug": "compromised-agent-tools-and-connectors",
+      "title": "When the tool becomes the attacker: responding to compromised MCP servers and agent connectors",
+      "date": "2026-12-25",
+      "publishAt": "2026-12-25T09:00:00-05:00",
+      "note": "015",
+      "description": "Investigating compromised AI integrations, establishing their effective blast radius, containing unauthorized activity, and restoring trusted tool execution.",
+      "approvedAt": "2026-12-22",
+      "turn": "01a29e60-0626-7090-851f-ab76aee24be6",
+      "path": "/articles/compromised-agent-tools-and-connectors/",
+      "source": "app/articles/compromised-agent-tools-and-connectors/page.tsx",
+      "approval": {
+        "approvedAt": "2026-12-22",
+        "threadId": "019f7057-cbe2-75b3-a676-583ff84ea557",
+        "turnId": "01a29e60-0626-7090-851f-ab76aee24be6"
+      },
+      "sourceSHA256": "c07913d64b5fd3bdafb78b184bf689e28fa03caaed25f1f9dbe7147858d98f27"
     }
   ]
 }

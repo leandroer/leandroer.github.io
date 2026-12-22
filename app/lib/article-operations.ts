@@ -132,4 +132,84 @@ export const articleOperations: Record<string, ArticleOperations> = {
       {"id": "prove-the-boundary-before-reopening-writes", "title": "Prove the boundary before reopening writes"},
     ],
   },
+  "compromised-agent-tools-and-connectors": {
+  "verified": "22 December 2026",
+  "trigger": "Unexpected tool definitions, unauthorized connector changes, suspicious tool responses, credential exposure, or unexplained downstream actions.",
+  "actions": [
+    "Disable the affected connector",
+    "Preserve runtime evidence",
+    "Restrict downstream access",
+    "Investigate exposed identities",
+    "Identify affected agent sessions"
+  ],
+  "evidence": "Tool manifests, schemas, package versions, execution traces, policy decisions, identity events, network telemetry, and downstream audit records.",
+  "authority": "Production connector isolation, credential revocation, shared-service suspension, cancellation of pending actions, and service restoration.",
+  "exit": "Trusted connector provenance, validated permissions, no unresolved malicious actions, successful negative security tests, and authorized restoration.",
+  "sections": [
+    {
+      "id": "1-why-the-tool-layer-changes-the-incident-response-problem",
+      "title": "1. Why the tool layer changes the incident response problem"
+    },
+    {
+      "id": "2-a-running-incident-scenario",
+      "title": "2. A running incident scenario"
+    },
+    {
+      "id": "3-connector-trust-and-containment-architecture",
+      "title": "3. Connector trust and containment architecture"
+    },
+    {
+      "id": "4-what-recent-mcp-vulnerabilities-teach-us",
+      "title": "4. What recent MCP vulnerabilities teach us"
+    },
+    {
+      "id": "5-the-first-60-minutes",
+      "title": "5. The first 60 minutes"
+    },
+    {
+      "id": "6-minimum-connector-investigation-evidence",
+      "title": "6. Minimum connector investigation evidence"
+    },
+    {
+      "id": "7-investigating-tool-definition-drift",
+      "title": "7. Investigating tool definition drift"
+    },
+    {
+      "id": "8-detection-engineering",
+      "title": "8. Detection engineering"
+    },
+    {
+      "id": "9-establishing-the-blast-radius",
+      "title": "9. Establishing the blast radius"
+    },
+    {
+      "id": "10-credential-and-authorization-containment",
+      "title": "10. Credential and authorization containment"
+    },
+    {
+      "id": "11-containment-decision-matrix",
+      "title": "11. Containment decision matrix"
+    },
+    {
+      "id": "12-when-the-compromised-connector-belongs-to-the-soc",
+      "title": "12. When the compromised connector belongs to the SOC"
+    },
+    {
+      "id": "13-restoring-a-trusted-connector",
+      "title": "13. Restoring a trusted connector"
+    },
+    {
+      "id": "14-operational-tools-for-responders",
+      "title": "14. Operational tools for responders"
+    },
+    {
+      "id": "15-responder-worksheet",
+      "title": "15. Responder worksheet"
+    },
+    {
+      "id": "final-considerations",
+      "title": "Final considerations"
+    }
+  ]
+},
 };
