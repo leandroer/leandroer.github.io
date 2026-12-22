@@ -1,0 +1,20 @@
+/* Match the existing technical architecture palette, with responsive HTML labels. */
+.connector-article .connector-architecture{background:#0d2749;color:#dbe9f8;border:1px solid #294d76;border-radius:3px;padding:clamp(12px,3vw,24px);background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:24px 24px}
+.connector-article .connector-boundary,.connector-article .connector-evidence-path{border:1px solid #688aaf;padding:12px;background:#122f54}
+.connector-article .connector-boundary h3{margin:0 0 12px;color:#9dccff;font:700 12px/1.5 Menlo,Monaco,monospace;letter-spacing:.06em}
+.connector-article .connector-node{background:#173b68;border:1px solid #78aee8;padding:10px;text-align:center;color:#f5f9fd;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.connector-article .connector-node+.connector-node{margin-top:8px}
+.connector-article .connector-node small,.connector-article .connector-evidence-path>small{display:block;color:#9dccff;font:700 11px/1.5 Menlo,Monaco,monospace}
+.connector-article .connector-arrow{display:flex;justify-content:center;align-items:center;gap:10px;color:#9dccff;min-height:32px;font-size:22px;line-height:1}
+.connector-article .connector-arrow small{font:700 11px/1.4 Menlo,Monaco,monospace}
+.connector-article .connector-evidence{border-top:1px dashed #688aaf;color:#b6c9dd;margin-top:10px;padding-top:10px;font:12px/1.7 Menlo,Monaco,monospace}
+.connector-article .connector-evidence-path{margin-top:16px;text-align:center}
+.connector-article .connector-branches{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}
+.connector-article .connector-fail .connector-node{background:#492c3b;border-color:#e59687}
+.connector-article .connector-fail .connector-arrow{color:#f0ab9d}
+.connector-article .connector-architecture figcaption{color:#b6c9dd;border-top:1px solid #688aaf;padding-top:12px;line-height:1.65}
+.connector-article .prose .operational-table{min-width:0;table-layout:fixed}
+.connector-article .operational-table th,.connector-article .operational-table td{overflow-wrap:anywhere;hyphens:auto}
+.connector-article .operational-table tbody th{width:auto}
+.connector-article .operational-table th:first-child{width:30%}
+@media(max-width:600px){.connector-article .operational-table th,.connector-article .operational-table td{padding:9px 7px;font-size:12px;line-height:1.5}.connector-article .operational-table thead th{font-size:10px;letter-spacing:0}.connector-article .connector-branches{gap:7px}.connector-article .connector-node{font-size:13px;padding:8px}}
